@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CHOI's R&D Copilot - Recipe Graph Explorer</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <div id="app-root"></div>
+      <div class="site-shell container">
+        <header class="top-nav">
+          <div class="brand">CHOI's <span>R&D Copilot</span></div>
+          <nav class="nav-links">
+            <a class="nav-link" data-nav href="./home.html">홈</a>
+            <a class="nav-link" data-nav href="./search.html">검색</a>
+            <a class="nav-link" data-nav href="./additive-studio.html">추가배합 스튜디오</a>
+            <a class="nav-link" data-nav href="./results.html">결과</a>
+            <a class="nav-link" data-nav href="./detail.html">상세</a>
+            <a class="nav-link" data-nav href="./compare.html">비교</a>
+            <a class="nav-link" data-nav href="./experiment-log.html">실험기록</a>
+          </nav>
+          <div class="compare-chip">
+            비교셋: <span data-compare-count>0</span>
+            <button type="button" data-logout>로그아웃</button>
+          </div>
+        </header>
+
+        <main class="container">
+          <h2>Recipe Graph Explorer</h2>
+          <div class="graph-guide">
+            <h3>Graph Usage</h3>
+            <ol>
+              <li>노드를 클릭하면 레시피 이동</li>
+              <li>가까운 노드 = 유사 레시피</li>
+              <li>색상 = 레시피 클러스터</li>
+              <li>가운데 노드 = 중심 레시피</li>
+            </ol>
+          </div>
+          <div class="graph-toolbar">
+            <input id="graph-search" placeholder="Search recipe">
+            <select id="cluster-filter">
+              <option value="all">All clusters</option>
+            </select>
+          </div>
+          <div id="recipe-graph"></div>
+          <canvas id="graph-canvas"></canvas>
+        </main>
+      </div>
+    </div>
+
+    <script src="/assets/data.js" defer></script>
+    <script src="/assets/recipeStore.js" defer></script>
+    <script src="/assets/recipeSimilarity.js" defer></script>
+    <script src="/assets/app.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.renderRecipeGraph) window.renderRecipeGraph();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+::ffff:127.0.0.1 - - [11/Mar/2026 23:20:42] "GET /search.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:20:42] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:20:42] "GET /results.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:20:42] "GET /recipe-graph.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:20:42] "GET /recipe-editor.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:21:15] "GET /home.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:21:15] "GET /assets/styles.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:21:15] "GET /assets/data.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:21:15] "GET /assets/recipeStore.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:21:15] "GET /assets/app.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:21:16] "GET /assets/materials.full.json HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:21:16] "GET /data/recipes_import_store.json HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:21:16] "GET /assets/recipes.full.json HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:21:17] "GET /assets/recipes.full.json HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:14] "GET /home.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:14] "GET /assets/styles.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:14] "GET /assets/data.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:14] "GET /assets/recipeStore.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:14] "GET /assets/app.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:14] "GET /assets/recipes.full.json HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:14] "GET /assets/materials.full.json HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:15] code 404, message File not found
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:15] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:16] "GET /home.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:16] "GET /assets/styles.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:16] "GET /assets/data.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:16] "GET /assets/recipeStore.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:16] "GET /assets/app.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:16] "GET /assets/recipes.full.json HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:16] "GET /assets/materials.full.json HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:16] code 404, message File not found
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:16] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:33] "GET /additive-studio.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:33] "GET /assets/styles.css HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [11/Mar/2026 23:22:33] "GET /assets/app.js HTTP/1.1" 304 -

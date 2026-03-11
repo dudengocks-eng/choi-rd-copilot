@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CHOI's R&D Copilot - Results</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="page-wrapper">
+    <div id="app-root"></div>
+    <div class="site-shell container" data-results-root>
+      <header class="top-nav">
+        <div class="brand">CHOI's <span>R&D Copilot</span></div>
+        <nav class="nav-links">
+          <a class="nav-link" data-nav href="./home.html">홈</a>
+          <a class="nav-link" data-nav href="./search.html">검색</a>
+          <a class="nav-link" data-nav href="./additive-studio.html">추가배합 스튜디오</a>
+          <a class="nav-link" data-nav href="./results.html">검색 결과</a>
+          <a class="nav-link" data-nav href="./detail.html">상세</a>
+          <a class="nav-link" data-nav href="./compare.html">비교</a>
+          <a class="nav-link" data-nav href="./experiment-log.html">실험기록</a>
+        </nav>
+        <div class="compare-chip">
+          비교셋: <span data-compare-count>0</span>
+          <button type="button" data-logout>세션 종료</button>
+        </div>
+      </header>
+
+      <div class="page-layout">
+      <section class="hero-section page-section">
+        <div class="hero-title">Choi's R&D Copilot</div>
+        <div class="hero-sub">Design experiments faster<br>Build better materials</div>
+      </section>
+      <div class="counter-bar page-section">
+        <span>재현 가능 레시피 수 <strong data-counter-complete>0</strong></span>
+        <span>부분 누락 포함 총 검색 대상 수 <strong data-counter-extended>0</strong></span>
+        <span>현재 조건 적용 후 추출 결과 수 <strong data-counter-filtered>0</strong></span>
+      </div>
+
+      <main class="results-layout page-section">
+        <aside class="filter-panel">
+          <h2>검색축</h2>
+          <div class="results-sidebar-context" data-results-sidebar-context></div>
+          <div class="axis-tab-row">
+            <button class="axis-tab" data-axis-tab="material" type="button">원료별 검색</button>
+            <button class="axis-tab" data-axis-tab="ai" type="button">AI 검색</button>
+            <button class="axis-tab" data-axis-tab="composite" type="button">복합재 검색</button>
+          </div>
+
+          <div class="filter-group">
+            <h3>매칭 모드</h3>
+            <div class="mode-toggle">
+              <label><input type="radio" name="matchMode" value="AND" checked><span>AND</span></label>
+              <label><input type="radio" name="matchMode" value="OR"><span>OR</span></label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>검색 대상 확장</h3>
+            <label class="option-row">
+              <input type="checkbox" data-filter-include-partial>
+              <span>부분 누락 레시피도 포함</span>
+            </label>
+          </div>
+
+          <details class="fold-section filter-group" data-filter-composite open>
+            <summary>복합재 검색 조건</summary>
+            <h3>물성별</h3>
+            <div class="option-list option-tile-grid compact-option-grid" data-filter-target-property></div>
+            <h3 style="margin-top:14px;">목표제품별</h3>
+            <div class="option-list option-tile-grid compact-option-grid" data-filter-target-product></div>
+          </details>
+
+          <details class="fold-section filter-group" data-filter-material open>
+            <summary>원료별 검색 조건</summary>
+            <h3>1단: 목표 물성 선택</h3>
+            <select data-filter-material-goal></select>
+            <h3 style="margin-top:14px;">2단: 후보 원료 추천 (Compact)</h3>
+            <div class="material-group-grid material-recommend-list" data-filter-material-recommend></div>
+            <h3 style="margin-top:14px;">3단: 선택 원료 (English(한국어))</h3>
+            <div class="chip-row material-preview-row" data-filter-material-preview></div>
+          </details>
+
+          <details class="fold-section filter-group" data-filter-text open>
+            <summary>키워드 조건</summary>
+            <h3 data-filter-keyword-label>키워드</h3>
+            <input type="text" data-filter-keyword placeholder="코드/제목/원료 키워드">
+          </details>
+
+          <details class="fold-section filter-group" data-filter-ai open>
+            <summary>AI 검색 질의</summary>
+            <textarea rows="5" data-filter-ai-query placeholder="근거 기반 질의 입력"></textarea>
+            <div class="filter-row" style="margin-top:8px;">
+              <button class="secondary-btn" type="button" data-filter-ai-run>AI 검색 실행</button>
+              <button class="ghost-btn" type="button" data-filter-ai-crosscheck>원료별 검색으로 크로스체크</button>
+            </div>
+            <p class="inline-note" data-filter-ai-status>질의를 입력하면 AI 검색이 실행됩니다.</p>
+          </details>
+
+          <div class="filter-row">
+            <button class="secondary-btn" type="button" data-reset-filters>필터 초기화</button>
+          </div>
+        </aside>
+
+        <section class="result-shell">
+          <div id="research-workflow-panel"></div>
+          <a href="./recipe-graph.html" class="graph-link">Recipe Graph Explorer</a>
+          <div id="compare-panel"></div>
+          <div id="explain-panel"></div>
+          <div id="additive-intelligence"></div>
+          <div id="variant-panel"></div>
+          <header class="result-top">
+            <div>
+              <h1>레시피 결과</h1>
+              <p>이 페이지는 검색 조건에 맞는 레시피를 보여줍니다.</p>
+              <p data-result-total-line>재현 가능 레시피 0개</p>
+              <p data-result-extended-line>부분 누락 포함 총 0개</p>
+              <p data-result-filtered-line>현재 조건 적용 후 0개 추출</p>
+            </div>
+          </header>
+          <div class="copilot-actions">
+            <button class="secondary-btn" type="button" onclick="buildTopRecipeList(); location.href='./index.html#top-recipe-panel';">Top Recipe 보기</button>
+            <button class="secondary-btn" type="button" data-copilot-formulation>Generate Formulation</button>
+            <button class="ghost-btn" type="button" data-copilot-additive>Recommend Additives</button>
+            <button class="ghost-btn" type="button" data-copilot-compare>Compare Recipes</button>
+            <button class="ghost-btn" type="button" data-copilot-export>Export Experiment</button>
+          </div>
+          <section class="panel" data-results-focus style="display:none;"></section>
+          <section class="panel" data-results-studio-bridge style="display:none;"></section>
+          <section class="panel ai-results-panel" data-results-ai-panel style="display:none;">
+            <h2 class="panel-title">AI 검색 결과</h2>
+            <div class="ai-result-stack">
+              <article class="ai-result-block">
+                <h3>A. AI 요약 답변</h3>
+                <div data-ai-summary>
+                  <div class="empty-row">AI 요약이 아직 없습니다.</div>
+                </div>
+              </article>
+              <article class="ai-result-block">
+                <h3>B. 추천 원료 후보</h3>
+                <div data-ai-materials>
+                  <div class="empty-row">추천 원료 후보가 아직 없습니다.</div>
+                </div>
+              </article>
+              <article class="ai-result-block">
+                <h3>C. 관련 레시피 결과</h3>
+                <div data-ai-recipes>
+                  <div class="empty-row">관련 레시피 결과가 아직 없습니다.</div>
+                </div>
+              </article>
+              <article class="ai-result-block">
+                <h3>원료명 크로스체크</h3>
+                <div data-ai-crosscheck>
+                  <div class="empty-row">추천 원료를 선택해 원료별 검색으로 전환할 수 있습니다.</div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="panel formulation-panel" data-results-formulation-panel style="display:none;">
+            <h2 class="panel-title">AI Generated Formulations</h2>
+            <p class="inline-note" data-results-formulation-goal-note>Goal Input 기반 후보안이 표시됩니다.</p>
+            <div class="recommend-grid" data-results-formulation-list>
+              <div class="empty-row">Goal Input을 입력하면 후보안 3개(Conservative/Balanced/Aggressive)를 생성합니다.</div>
+            </div>
+          </section>
+          <section class="panel decision-panel">
+            <h2 class="panel-title">빠른 의사결정 요약</h2>
+            <div class="decision-metric-grid">
+              <article class="decision-metric">
+                <strong data-decision-filtered>0</strong>
+                <span>현재 추출 수</span>
+              </article>
+              <article class="decision-metric">
+                <strong data-decision-top-a>0</strong>
+                <span>Top 5 중 A 수</span>
+              </article>
+              <article class="decision-metric">
+                <strong data-decision-top-b>0</strong>
+                <span>Top 5 중 부분 누락(B) 수</span>
+              </article>
+            </div>
+            <ul class="plain-list decision-criteria">
+              <li data-decision-criteria-1>재현 가능(A) 우선 + 목표 적합도 우선</li>
+              <li data-decision-criteria-2>핵심 추가 배합물질 적합성 반영</li>
+              <li data-decision-criteria-3>리스크/정보충실도 기반 보정</li>
+            </ul>
+            <div class="active-filter-row" data-active-filters>
+              <span class="inactive-caption">선택된 조건이 없습니다.</span>
+            </div>
+          </section>
+          <section class="panel experiment-start-panel">
+            <h2 class="panel-title">먼저 실험할 1안</h2>
+            <p class="inline-note">Gold 숏리스트/후보안을 연결해 바로 착수 가능한 실행 카드를 제시합니다.</p>
+            <div data-experiment-start-panel>
+              <div class="empty-row">조건을 적용하면 1순위 착수 카드가 표시됩니다.</div>
+            </div>
+          </section>
+          <section class="panel">
+            <h2 class="panel-title">Dataset Quality Guard</h2>
+            <p class="inline-note">추천 신뢰성 방어를 위해 데이터셋 구조/범위/합계 오류를 자동 집계합니다.</p>
+            <div id="results-dataset-guard" data-results-dataset-guard></div>
+          </section>
+          <section class="panel">
+            <h2 class="panel-title">Top 추천 구성</h2>
+            <p class="inline-note">먼저 재현 / 대안 / 주의 후보를 짧은 근거 중심으로 분리합니다.</p>
+            <div class="recommend-grid" data-recommend-root>
+              <div class="empty-row">조건을 적용하면 추천 구성이 표시됩니다.</div>
+            </div>
+          </section>
+          <section class="panel recommendation-top5-panel">
+            <h2 class="panel-title">추천 레시피 (Recommendation)</h2>
+            <p class="inline-note">전체 후보를 다 읽기 전에, 바로 재현 실험 우선순위를 정할 수 있도록 상위 5개를 제공합니다. 각 카드에 추천 강도와 근거(Evidence)를 함께 표시합니다.</p>
+            <p class="inline-note">추천 레시피 카드에서 [Create Variant] 버튼을 눌러 새 배합을 생성합니다.</p>
+            <p class="inline-note">카드의 `Score`는 재현성/성공 근거/원료·Additive 연결/리스크를 합산해 계산합니다.</p>
+            <p class="inline-note">`이 레시피로 실험 착수`를 누르면 실험 로그가 생성되고 실험기록 화면으로 이동합니다.</p>
+            <p class="inline-note">`상세 보기`는 recipe-detail deep view로 연결되어 레시피 구성/원료 역할/기대 성능/리스크를 확인할 수 있습니다.</p>
+            <div class="result-list top5-grid results-grid priority-candidates" data-top5-list></div>
+          </section>
+          <section class="panel">
+            <h2 class="panel-title">핵심 추가 배합물질</h2>
+            <p class="inline-note">활성화제/바인더 이후 물성 확보에 기여하는 추가 물질을 우선 표시합니다.</p>
+            <div class="chip-row" data-result-core-additives>
+              <span class="inactive-caption">아직 표시할 물질이 없습니다.</span>
+            </div>
+          </section>
+          <section class="panel">
+            <h2 class="panel-title">추가 배합물질 제안</h2>
+            <div class="link-list" data-result-additive-engine>
+              <div class="empty-row">조건을 적용하면 추가 배합물질 제안이 표시됩니다.</div>
+            </div>
+          </section>
+          <section class="panel">
+            <h2 class="panel-title">전체 후보 레시피</h2>
+            <p class="inline-note">Top 5를 제외한 나머지 후보를 요약 카드로 표시합니다.</p>
+            <div class="result-list results-grid" id="resultsGrid" data-results-list></div>
+          </section>
+        </section>
+      </main>
+      <div id="comparePanel" class="compare-panel hidden" data-compare-panel>
+        <h3>Recipe Compare</h3>
+        <div id="compareTable"></div>
+        <button class="secondary-btn" type="button" data-compare-open>Open Full Compare</button>
+      </div>
+      </div>
+    </div>
+    <details class="guide-box container">
+      <summary>사용 가이드 보기</summary>
+      <p>Step1 검색 조건 입력</p>
+      <p>Step2 레시피 확인</p>
+      <p>Step3 Compare 선택</p>
+      <p>Step4 Variant 생성</p>
+      <p>Step5 실험 기록</p>
+    </details>
+
+    <script src="/assets/data.js" defer></script>
+    <script src="/assets/recipeStore.js" defer></script>
+    <script src="/assets/recipeSimilarity.js" defer></script>
+    <script src="/assets/formulationEngine.js" defer></script>
+    <script src="/assets/app.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.renderResearchWorkflow) window.renderResearchWorkflow();
+      });
+    </script>
+    </div>
+  </body>
+</html>

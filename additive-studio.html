@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CHOI's R&D Copilot - Additive Studio</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="page-wrapper">
+    <div id="app-root"></div>
+    <div class="site-shell" data-additive-studio-root>
+      <header class="top-nav">
+        <div class="brand">CHOI's <span>R&D Copilot</span></div>
+        <nav class="nav-links">
+          <a class="nav-link" data-nav href="./home.html">홈</a>
+          <a class="nav-link" data-nav href="./search.html">검색</a>
+          <a class="nav-link" data-nav href="./additive-studio.html">추가배합 스튜디오</a>
+          <a class="nav-link" data-nav href="./results.html">검색 결과</a>
+          <a class="nav-link" data-nav href="./detail.html">상세</a>
+          <a class="nav-link" data-nav href="./compare.html">비교</a>
+          <a class="nav-link" data-nav href="./experiment-log.html">실험기록</a>
+        </nav>
+        <div class="compare-chip">
+          비교셋: <span data-compare-count>0</span>
+          <button type="button" data-logout>세션 종료</button>
+        </div>
+      </header>
+
+      <div class="research-stats section">
+        <div class="stat">
+          <span class="stat-label">재현 가능 레시피</span>
+          <span class="stat-value" data-counter-complete>0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">검색 대상</span>
+          <span class="stat-value" data-counter-extended>0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">조건 적용 결과</span>
+          <span class="stat-value" data-counter-filtered>0</span>
+        </div>
+      </div>
+
+      <main class="studio-layout main-layout">
+        <div class="left-panel">
+          <section class="panel research-panel section">
+            <h1 class="panel-title">추가 배합물질 추천 스튜디오</h1>
+            <p class="inline-note">목표 조건을 입력하면 material master 기반으로 추가 배합물질 Top 후보를 유형별로 제안합니다.</p>
+            <form class="quick-form" data-studio-form>
+              <div class="studio-input-grid">
+                <div class="field">
+                  <label>목표제품</label>
+                  <input type="text" data-studio-target-product placeholder="예: 단열 패널, 내화 코팅재">
+                </div>
+                <div class="field">
+                  <label>기본 바인더/활성화제 계열</label>
+                  <select data-studio-binder-family></select>
+                </div>
+              </div>
+              <div class="field">
+                <label>목표물성 (1~3개)</label>
+                <div class="option-list option-tile-grid compact-option-grid property-grid" data-studio-goal-options></div>
+              </div>
+              <details class="fold-section" open>
+                <summary>이미 고려 중인 원료 (선택)</summary>
+                <div class="material-category-tabs" aria-label="원료 카테고리">
+                  <button type="button" class="ghost-btn is-active" data-material-tab="binders">Binders</button>
+                  <button type="button" class="ghost-btn" data-material-tab="activators">Activators</button>
+                  <button type="button" class="ghost-btn" data-material-tab="fillers">Fillers</button>
+                  <button type="button" class="ghost-btn" data-material-tab="fibers">Fibers</button>
+                  <button type="button" class="ghost-btn" data-material-tab="bio_materials">Bio materials</button>
+                  <button type="button" class="ghost-btn" data-material-tab="additives">Additives</button>
+                </div>
+                <div class="material-group-grid material-grid" data-studio-considered-list></div>
+              </details>
+              <div class="card-actions">
+                <button class="primary-btn" type="submit">추가 배합물질 추천 실행</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="center-panel">
+          <section class="panel research-panel section">
+            <h2 class="panel-title">추천 추가 배합물질 Top 5</h2>
+            <div class="result-list top5-grid priority-candidates" data-studio-top-list>
+              <div class="empty-row">조건을 입력하면 Top 5가 표시됩니다.</div>
+            </div>
+          </section>
+
+          <section class="panel research-panel section">
+            <h2 class="panel-title">추천 유형별 제안</h2>
+            <div class="studio-group-grid material-grid" data-studio-group-list>
+              <div class="empty-row">추천 실행 후 유형별 카드가 표시됩니다.</div>
+            </div>
+          </section>
+        </div>
+
+        <div class="right-panel">
+          <section class="panel research-panel section">
+            <h2 class="panel-title">실험용 배합 후보안 생성</h2>
+            <p class="inline-note">추천 물질을 기반으로 보수안/균형안/공격안을 생성해 바로 실험기록으로 넘깁니다.</p>
+            <div data-studio-variant-list>
+              <div class="empty-row">추천 실행 후 후보안이 생성됩니다.</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <details class="guide-box container">
+      <summary>사용 가이드 보기</summary>
+      <p>Step1 검색 조건 입력</p>
+      <p>Step2 레시피 확인</p>
+      <p>Step3 Compare 선택</p>
+      <p>Step4 Variant 생성</p>
+      <p>Step5 실험 기록</p>
+    </details>
+
+    <script src="/assets/data.js" defer></script>
+    <script src="/assets/recipeStore.js" defer></script>
+    <script src="/assets/app.js" defer></script>
+    </div>
+  </body>
+</html>

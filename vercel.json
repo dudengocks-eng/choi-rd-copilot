@@ -1,0 +1,8 @@
+{
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/results", "dest": "/results.html" },
+    { "src": "/graph", "dest": "/recipe-graph.html" },
+    { "src": "/editor", "dest": "/recipe-editor.html" }
+  ]
+}

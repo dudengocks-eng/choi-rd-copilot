@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CHOI's R&D Copilot - Search</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="page-wrapper">
+    <div id="app-root"></div>
+    <div class="site-shell container" data-search-root>
+      <header class="top-nav">
+        <div class="brand">CHOI's <span>R&D Copilot</span></div>
+        <nav class="nav-links">
+          <a class="nav-link" data-nav href="./home.html">홈</a>
+          <a class="nav-link" data-nav href="./search.html">검색</a>
+          <a class="nav-link" data-nav href="./additive-studio.html">추가배합 스튜디오</a>
+          <a class="nav-link" data-nav href="./results.html">결과</a>
+          <a class="nav-link" data-nav href="./detail.html">상세</a>
+          <a class="nav-link" data-nav href="./compare.html">비교</a>
+          <a class="nav-link" data-nav href="./experiment-log.html">실험기록</a>
+        </nav>
+        <div class="compare-chip">
+          비교셋: <span data-compare-count>0</span>
+          <button type="button" data-logout>세션 종료</button>
+        </div>
+      </header>
+
+      <div class="page-layout">
+      <div class="research-stats page-section section">
+        <div class="stat">
+          <span class="stat-label">재현 가능 레시피</span>
+          <span class="stat-value" data-counter-complete>0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">검색 대상</span>
+          <span class="stat-value" data-counter-extended>0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">조건 적용 결과</span>
+          <span class="stat-value" data-counter-filtered>0</span>
+        </div>
+      </div>
+
+      <section class="panel research-panel mode-switch-panel page-section section">
+        <h2 class="panel-title">검색 모드</h2>
+        <div class="mode-switch-row">
+          <button type="button" class="axis-tab" data-search-mode="material">원료별 검색</button>
+          <button type="button" class="axis-tab" data-search-mode="ai">AI 검색</button>
+          <button type="button" class="axis-tab" data-search-mode="composite">복합재 검색</button>
+        </div>
+        <p class="inline-note">원료별 검색을 1순위 진입점으로 사용하고, AI 검색(2순위), 복합재 검색(3순위)으로 보완합니다.</p>
+      </section>
+
+      <section class="panel research-panel page-section section">
+        <div class="field">
+          <label class="option-row">
+            <input type="checkbox" data-search-include-partial>
+            <span>부분 누락 레시피도 포함 (기본값: 해제)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="axis-grid page-section" data-axis-cards></section>
+
+      <main class="search-mode-stack page-section">
+        <section class="panel research-panel mode-panel section" id="mode-composite" data-mode-panel="composite">
+          <h2 class="panel-title">A. 복합재 검색</h2>
+          <form class="quick-form" data-search-composite>
+            <details class="fold-section" open>
+              <summary>물성별 선택</summary>
+              <div class="option-list option-tile-grid property-grid" data-search-target-property></div>
+            </details>
+            <details class="fold-section" open>
+              <summary>목표제품별 선택</summary>
+              <div class="option-list option-tile-grid property-grid" data-search-target-product></div>
+            </details>
+            <details class="fold-section" open>
+              <summary>키워드/매칭 모드</summary>
+              <div class="search-inline-grid">
+                <div class="field">
+                  <label>키워드 검색</label>
+                  <input name="compositeKeyword" type="text" placeholder="코드/제목/원료 키워드">
+                </div>
+                <div class="field">
+                  <label>매칭 모드</label>
+                  <div class="mode-toggle">
+                    <label><input type="radio" name="compositeMode" value="AND" checked><span>AND</span></label>
+                    <label><input type="radio" name="compositeMode" value="OR"><span>OR</span></label>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <button class="primary-btn" type="submit">복합재 결과 보기</button>
+          </form>
+        </section>
+
+        <section class="panel research-panel mode-panel section" id="mode-material" data-mode-panel="material">
+          <h2 class="panel-title">B. 원료별 검색</h2>
+          <form class="quick-form" data-search-material>
+            <details class="fold-section" open>
+              <summary>1단: 목표 물성 선택</summary>
+              <div class="field">
+                <label>목표 물성</label>
+                <select name="materialGoal" data-search-material-goal></select>
+              </div>
+            </details>
+            <details class="fold-section" open>
+              <summary>2단: 물성 기반 후보 원료 추천 (카테고리 그룹 + 다열)</summary>
+              <div class="material-group-grid search-gold-shell material-grid" data-search-material-recommend></div>
+            </details>
+            <details class="fold-section" open>
+              <summary>2.5단: Gold 물질 -> 바로 볼 레시피 숏리스트</summary>
+              <div class="material-shortlist-panel" data-search-gold-shortlist>
+                <div class="empty-row">Gold 물질을 클릭하면 관련 레시피 Top 3~5가 바로 표시됩니다.</div>
+              </div>
+            </details>
+            <details class="fold-section" open>
+              <summary>3단: 선택 원료 (English(한국어))</summary>
+              <div class="chip-row material-preview-row" data-search-material-preview>
+                <span class="inactive-caption">선택된 원료가 없습니다.</span>
+              </div>
+            </details>
+            <details class="fold-section" open>
+              <summary>4단: 관련 레시피 검색</summary>
+              <div class="search-inline-grid">
+                <div class="field">
+                  <label>추가 키워드</label>
+                  <input name="materialKeyword" type="text" placeholder="원료명/특성 키워드">
+                </div>
+                <div class="field">
+                  <label>매칭 모드</label>
+                  <div class="mode-toggle">
+                    <label><input type="radio" name="materialMode" value="AND" checked><span>AND</span></label>
+                    <label><input type="radio" name="materialMode" value="OR"><span>OR</span></label>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <button class="primary-btn" type="submit">원료별 결과 보기</button>
+          </form>
+          <article class="ai-side-card" style="margin-top:12px;">
+            <h3>추가 배합물질 추천 엔진 (material master)</h3>
+            <div class="link-list" data-search-additive-engine>
+              <div class="empty-row">목표 물성을 선택하면 추가 배합물질 제안이 표시됩니다.</div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel research-panel mode-panel section" id="mode-ai" data-mode-panel="ai">
+          <h2 class="panel-title">C. AI 검색</h2>
+          <div class="ai-mode-layout">
+            <form class="quick-form" data-search-ai>
+              <div class="field">
+                <label>AI 검색 질의</label>
+                <textarea name="aiQuery" rows="8" placeholder="예: PVA로 유연성을 높이려면 어떤 레시피/원료를 먼저 봐야 하나?"></textarea>
+              </div>
+              <button class="primary-btn" type="submit">AI 검색 실행</button>
+              <p class="inline-note" data-ai-search-note>서버 API 기반 질의 해석 -> DB 검색 -> 답변 합성 순서로 실행됩니다.</p>
+            </form>
+
+            <article class="ai-side-card formulation-panel">
+              <h3>Goal Input</h3>
+              <form class="quick-form" data-search-formulation>
+                <div class="field">
+                  <label>Goal Input</label>
+                  <textarea name="formulationGoalInput" rows="4" placeholder="flexible geopolymer board with fiber"></textarea>
+                </div>
+                <button class="primary-btn variant-button" type="submit">Generate Formulation</button>
+              </form>
+            </article>
+
+            <article class="ai-side-card">
+              <h3>추천 조건</h3>
+              <div class="chip-row material-preview-row" data-ai-condition-list>
+                <span class="inactive-caption">조건 정보 로딩 중</span>
+              </div>
+            </article>
+
+            <article class="ai-side-card">
+              <h3>추천 결과/설명</h3>
+              <div class="link-list" data-ai-preview-list style="margin-bottom:10px;">
+                <div class="empty-row">질의를 입력하면 추천 후보가 표시됩니다.</div>
+              </div>
+              <ul class="plain-list">
+                <li>목표 물성 해석 -> 추가 배합물질 후보 제안 -> 역할 설명 순으로 추천합니다.</li>
+                <li>각 물질이 포함된 레시피를 A(재현 가능) 우선으로 연결합니다.</li>
+                <li>예상 물성 변화와 리스크를 함께 표시합니다.</li>
+                <li>대체 가능한 추가 물질도 같이 제안합니다.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+      </div>
+    </div>
+
+    <script src="/assets/data.js" defer></script>
+    <script src="/assets/recipeStore.js" defer></script>
+    <script src="/assets/recipeSimilarity.js" defer></script>
+    <script src="/assets/formulationEngine.js" defer></script>
+    <script src="/assets/app.js" defer></script>
+    </div>
+  </body>
+</html>

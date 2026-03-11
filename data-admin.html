@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CHOI's R&D Copilot - Data Admin</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="site-shell" data-data-admin-root>
+      <header class="top-nav">
+        <div class="brand">CHOI's <span>R&D Copilot</span></div>
+        <nav class="nav-links">
+          <a class="nav-link" data-nav href="./home.html">홈</a>
+          <a class="nav-link" data-nav href="./search.html">검색</a>
+          <a class="nav-link" data-nav href="./additive-studio.html">추가배합 스튜디오</a>
+          <a class="nav-link" data-nav href="./results.html">결과</a>
+          <a class="nav-link" data-nav href="./detail.html">상세</a>
+          <a class="nav-link" data-nav href="./compare.html">비교</a>
+          <a class="nav-link" data-nav href="./experiment-log.html">실험기록</a>
+        </nav>
+        <div class="compare-chip">
+          비교셋: <span data-compare-count>0</span>
+          <button type="button" data-logout>로그아웃</button>
+        </div>
+      </header>
+
+      <div class="counter-bar">
+        <span>재현 가능 레시피 수 <strong data-counter-complete>0</strong></span>
+        <span>부분 누락 포함 총 검색 대상 수 <strong data-counter-extended>0</strong></span>
+        <span>현재 조건 적용 후 추출 결과 수 <strong data-counter-filtered>0</strong></span>
+      </div>
+
+      <section class="panel data-admin-hero">
+        <h1 class="panel-title">데이터 품질관리 워크벤치</h1>
+        <p class="inline-note">운영자용 화면입니다. alias 정리 / 누락 점검 / 재현 가능성 품질 태깅 / 보강 우선순위 큐를 관리합니다.</p>
+        <p class="inline-note">Recipe Action: Fix Formula / Fix Process / Fix Alias / Create Repro Pack / Create Experiment Session</p>
+        <p class="inline-note" data-admin-last-updated>최근 메타 업데이트: -</p>
+        <p class="inline-note" data-admin-feedback>실행 액션 로그: 대기</p>
+      </section>
+
+      <section class="panel data-admin-import-panel import-panel">
+        <h2 class="panel-title">Notebook Import</h2>
+        <p class="inline-note">NotebookLM JSON/JSONL 레시피를 업로드하면 code 기준 중복을 판별해 신규 추가/업데이트를 수행합니다.</p>
+        <div class="data-admin-import-controls">
+          <input type="file" data-admin-import-file accept=".json,.jsonl,application/json">
+          <button type="button" class="btn-primary" data-admin-import-run>Import Recipes</button>
+        </div>
+        <div class="data-admin-summary import-summary" data-admin-import-summary>아직 import 이력이 없습니다.</div>
+      </section>
+
+      <section class="panel data-admin-import-history-panel import-panel">
+        <h2 class="panel-title">Import History</h2>
+        <div class="data-admin-table-wrap">
+          <table class="data-admin-table import-history-table">
+            <thead>
+              <tr>
+                <th>source</th>
+                <th>timestamp</th>
+                <th>imported</th>
+                <th>updated</th>
+                <th>skipped</th>
+              </tr>
+            </thead>
+            <tbody data-admin-import-history-table></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel data-admin-filters">
+        <h2 class="panel-title">필터/정렬</h2>
+        <div class="data-admin-filter-grid">
+          <div class="field">
+            <label>뷰 전환</label>
+            <select data-admin-scope>
+              <option value="all">전체</option>
+              <option value="recipe">Recipe 품질</option>
+              <option value="alias">Alias 워크벤치</option>
+              <option value="gap">Repro Gap</option>
+              <option value="queue">Priority Queue</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>qualityStatus</label>
+            <select data-admin-quality>
+              <option value="">전체</option>
+              <option value="ready">ready</option>
+              <option value="partial">partial</option>
+              <option value="weak">weak</option>
+              <option value="blocked">blocked</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>repro status</label>
+            <select data-admin-repro>
+              <option value="">전체</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="unknown">unknown</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>issue type</label>
+            <select data-admin-issue>
+              <option value="">전체</option>
+              <option value="formula_missing">formula_missing</option>
+              <option value="process_missing">process_missing</option>
+              <option value="curing_missing">curing_missing</option>
+              <option value="unit_unclear">unit_unclear</option>
+              <option value="total_batch_missing">total_batch_missing</option>
+              <option value="alias_unresolved">alias_unresolved</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>정렬</label>
+            <select data-admin-sort>
+              <option value="impact">impact level</option>
+              <option value="recent">recent updated</option>
+              <option value="linked">linked recipe count</option>
+              <option value="blocked">blocked 우선</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label>검색</label>
+            <input type="text" data-admin-search placeholder="code/title/material 검색">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel data-admin-section" data-admin-panel="recipe">
+        <h2 class="panel-title">Recipe 품질 상태</h2>
+        <div class="data-admin-summary" data-admin-recipe-summary></div>
+        <div class="data-admin-table-wrap">
+          <table class="data-admin-table">
+            <thead>
+              <tr>
+                <th>code</th>
+                <th>title / goal</th>
+                <th>signal</th>
+                <th>repro</th>
+                <th>formula</th>
+                <th>process</th>
+                <th>alias</th>
+                <th>Experiments</th>
+                <th>Success Rate</th>
+                <th>Repro Score</th>
+                <th>Ranking Score</th>
+                <th>qualityStatus</th>
+                <th>qualityReason / action</th>
+              </tr>
+            </thead>
+            <tbody data-admin-recipe-table></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel data-admin-section" data-admin-panel="alias">
+        <h2 class="panel-title">Material Alias 워크벤치</h2>
+        <div class="data-admin-summary" data-admin-alias-summary></div>
+        <div class="data-admin-alias-list" data-admin-material-list></div>
+      </section>
+
+      <section class="panel data-admin-section" data-admin-panel="gap">
+        <h2 class="panel-title">Repro Data Gap 패널</h2>
+        <div class="data-admin-summary" data-admin-gap-summary></div>
+        <div class="data-admin-gap-list" data-admin-gap-list></div>
+      </section>
+
+      <section class="panel data-admin-section" data-admin-panel="queue">
+        <h2 class="panel-title">보강 우선순위 큐</h2>
+        <p class="inline-note">REC 인디케이터는 해당 레시피의 자동 Recipe Improvement Suggestions 생성 가능 여부를 의미합니다. VARIANT 라벨은 추천에서 생성된 레시피 변형 후보입니다.</p>
+        <div class="data-admin-summary" data-admin-queue-summary></div>
+        <div class="data-admin-queue-list" data-admin-queue-list></div>
+      </section>
+    </div>
+
+    <script src="/assets/data.js" defer></script>
+    <script src="/assets/recipeStore.js" defer></script>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "code": "CER-COT-NB01-0001-v1",
+  "goal": "접착력 및 표면 보호",
+  "formula": "환산불가",
+  "process": [
+    "1) 규산나트륨 수용액과 실리카퓸을 실온에서 혼합",
+    "2) 350rpm으로 30분간 교반하여 알칼리 활성화제 준비",
+    "3) 메타카올린 첨가 후 30분간 추가 교반",
+    "4) 강판 표면에 도포 후 두께 유지",
+    "5) 플라스틱 시트로 덮어 70도 오븐에서 7일간 양생"
+  ],
+  "curing": "5) 플라스틱 시트로 덮어 70도 오븐에서 7일간 양생",
+  "batch": "배합 기준 불명확",
+  "materials": [
+    "Sodium Hydroxide (수산화나트륨)",
+    "Potassium Silicate/Hydroxide (칼륨계 활성제)",
+    "Microsilica Slag (마이크로 실리카 슬래그)",
+    "Kaolin (카올린)",
+    "Potassium Hydroxide/Silicate (규산/수산화칼륨)",
+    "Sodium Silicate (규산나트륨)",
+    "Kaolinite (카올리나이트)",
+    "Sodium Silicate Solution (규산나트륨 용액)",
+    "Silica Fume (실리카 퓸)",
+    "Silica Fume (실리카 흄)",
+    "Metakaolin (메타카올린)",
+    "Metakaolin(메타카올린)",
+    "Sodium silicate(규산나트륨)",
+    "Sodium hydroxide(수산화나트륨)",
+    "Silica fume(실리카퓸)"
+  ],
+  "reproStatus": "C",
+  "oneKgTable": [],
+  "warnings": [
+    "1kg 기준 환산 불가: 범위값/기준 불명확"
+  ]
+}

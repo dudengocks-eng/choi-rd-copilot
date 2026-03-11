@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CHOI's R&D Copilot - Recipe Editor</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <div id="app-root"></div>
+      <div class="site-shell container" data-recipe-editor-root>
+        <header class="top-nav">
+          <div class="brand">CHOI's <span>R&D Copilot</span></div>
+          <nav class="nav-links">
+            <a class="nav-link" data-nav href="./home.html">홈</a>
+            <a class="nav-link" data-nav href="./search.html">검색</a>
+            <a class="nav-link" data-nav href="./additive-studio.html">추가배합 스튜디오</a>
+            <a class="nav-link" data-nav href="./results.html">결과</a>
+            <a class="nav-link" data-nav href="./detail.html">상세</a>
+            <a class="nav-link" data-nav href="./compare.html">비교</a>
+            <a class="nav-link" data-nav href="./experiment-log.html">실험기록</a>
+          </nav>
+          <div class="compare-chip">
+            비교셋: <span data-compare-count>0</span>
+            <button type="button" data-logout>로그아웃</button>
+          </div>
+        </header>
+
+        <main class="container">
+          <section class="panel">
+            <h2 class="panel-title">Recipe Editor</h2>
+            <p class="inline-note">레시피 생성/수정 후 저장하면 localStorage의 customRecipes에 반영되고 결과/그래프에서 바로 인식됩니다.</p>
+            <div class="editor-grid">
+              <div class="editor-left">
+                <input id="recipe-code" placeholder="Recipe Code">
+                <input id="recipe-title" placeholder="Recipe Title">
+                <textarea
+                  id="recipe-materials"
+                  placeholder='materials JSON (예: [{"name":"Metakaolin","value":45},{"name":"PVA fiber","value":2}])'
+                ></textarea>
+                <div class="editor-actions">
+                  <button class="secondary-btn" type="button" onclick="saveRecipe()">Save Recipe</button>
+                </div>
+              </div>
+              <div class="editor-right">
+                <h3>Preview</h3>
+                <div id="editor-preview"></div>
+                <h3 style="margin-top:16px;">Saved Recipes</h3>
+                <div id="editor-list" class="editor-list"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="/assets/data.js" defer></script>
+    <script src="/assets/recipeStore.js" defer></script>
+    <script src="/assets/recipeSimilarity.js" defer></script>
+    <script src="/assets/formulationEngine.js" defer></script>
+    <script src="/assets/app.js" defer></script>
+  </body>
+  </html>
